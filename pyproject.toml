@@ -1,0 +1,26 @@
+[project]
+name = "voiceguard"
+version = "1.0.0"
+description = "Runtime safety monitor, pre-TTS compliance guard and offline auditor for autonomous voice agents"
+readme = "README.md"
+requires-python = ">=3.10"
+# Deliberately empty: stdlib only. Nothing to pin, nothing to drift.
+dependencies = []
+
+[project.optional-dependencies]
+# Optional runner only; the suite is plain unittest and runs without it.
+dev = ["pytest==8.3.4"]
+
+[project.scripts]
+voiceguard = "voiceguard.__main__:main"
+
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
